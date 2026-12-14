@@ -1,0 +1,35 @@
+└─$ python train.py --model vanilla --compile --mode fp16 --max-steps 6000
+Total Parameters:  10614430
+[vanilla | fp16] Unique parameters: 10,614,430 (68 tensors)
+W1213 16:26:19.444000 86005 site-packages/torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+Step   500/6000 | lr=5.98e-04 | val_loss=2.5575 | val_ppl=12.90 | 129.8s
+Step  1000/6000 | lr=5.80e-04 | val_loss=2.1492 | val_ppl=8.58 | 275.2s
+Step  1500/6000 | lr=5.43e-04 | val_loss=1.9913 | val_ppl=7.33 | 425.6s
+Step  2000/6000 | lr=4.90e-04 | val_loss=1.8987 | val_ppl=6.68 | 576.0s
+Step  2500/6000 | lr=4.25e-04 | val_loss=1.8381 | val_ppl=6.28 | 726.5s
+Step  3000/6000 | lr=3.52e-04 | val_loss=1.7894 | val_ppl=5.99 | 876.9s
+Step  3500/6000 | lr=2.78e-04 | val_loss=1.7531 | val_ppl=5.77 | 1027.3s
+Step  4000/6000 | lr=2.08e-04 | val_loss=1.7219 | val_ppl=5.60 | 1177.7s
+Step  4500/6000 | lr=1.47e-04 | val_loss=1.6979 | val_ppl=5.46 | 1328.1s
+Step  5000/6000 | lr=1.00e-04 | val_loss=1.6796 | val_ppl=5.36 | 1478.6s
+Step  5500/6000 | lr=7.02e-05 | val_loss=1.6674 | val_ppl=5.30 | 1629.0s
+Step  6000/6000 | lr=6.00e-05 | val_loss=1.6600 | val_ppl=5.26 | 1779.4s
+Saved checkpoint -> checkpoints/vanilla_fp16.pt
+
+└─$ python eval_and_generate.py --ckpt checkpoints/vanilla_fp16.pt --compile
+Total Parameters:  10614430
+W1213 16:56:22.975000 107278 site-packages/torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+
+=== Evaluation: checkpoints/vanilla_fp16.pt ===
+Validation Loss: 1.6600 | Validation Perplexity: 5.26
+
+=== Sample Generations ===
+
+[Prompt 1] Once upon a time, there was a little robot who lived in a quiet forest.
+[Output]   Once upon a time, there was a little robot who lived in a quiet forest. The robot was always looking for fun and fun. One day, the robot met a little girl who was looking for something fun to do. She decided to explore the forest and find something fun to do. The little girl walked and walked until she saw something sparkly on the ground. She bent down to pick it up and saw that it was a small, round apple. She was so excited and she quickly grabbed it. The little girl carried the apple back home with her and showed it to her mom. Her mom was so happy and said, "Good job! You found a very special apple!" The little girl smiled and said with a big smile, "This apple was so tasty!"
+
+[Prompt 2] Lily found a shiny blue key under the old oak tree in her garden.
+[Output]   Lily found a shiny blue key under the old oak tree in her garden. She decided to attach the key to her bag so she could find the key to unlock the door. As she worked, she noticed a tiny bug stuck in a tree. She tried to get the key, but it was too strong. She could not get it out. Lily was scared and tried to climb the tree, but she couldn't. She started to cry and her mom came to help. She explained that the key was locked and it needed to unlock the door. Lily learned that it's important to always ask for help when you need it. She learned that it's important to listen to her mom and not use things that are not hers.
+
+[Prompt 3] Tom wanted to build a tall tower out of wooden blocks, so he
+[Output]   Tom wanted to build a tall tower out of wooden blocks, so he found a hammer and a hammer. He started to build the tower with all his blocks. He used the hammer to build the tower and it went up and down. He was very happy when he finished the tower. But then, the tower became very weak. It fell down and broke into pieces. Tom was very sad. He knew that his tower was not a good place to build it. He had to go to the hospital for a long time.

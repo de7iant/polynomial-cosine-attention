@@ -1,0 +1,35 @@
+└─$ python train.py --model linear --compile --mode fp16 --max-steps 6000 --n-head 10 --n-kv-head 2
+Total Parameters:  9078400
+[linear | fp16] Unique parameters: 9,078,400 (62 tensors)
+W1213 17:39:16.721000 147007 site-packages/torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+Step   500/6000 | lr=5.98e-04 | val_loss=2.8227 | val_ppl=16.82 | 142.2s
+Step  1000/6000 | lr=5.80e-04 | val_loss=2.3446 | val_ppl=10.43 | 280.9s
+Step  1500/6000 | lr=5.43e-04 | val_loss=2.1633 | val_ppl=8.70 | 422.5s
+Step  2000/6000 | lr=4.90e-04 | val_loss=2.0550 | val_ppl=7.81 | 564.0s
+Step  2500/6000 | lr=4.25e-04 | val_loss=1.9863 | val_ppl=7.29 | 705.5s
+Step  3000/6000 | lr=3.52e-04 | val_loss=1.9342 | val_ppl=6.92 | 847.1s
+Step  3500/6000 | lr=2.78e-04 | val_loss=1.8933 | val_ppl=6.64 | 988.6s
+Step  4000/6000 | lr=2.08e-04 | val_loss=1.8588 | val_ppl=6.42 | 1130.2s
+Step  4500/6000 | lr=1.47e-04 | val_loss=1.8331 | val_ppl=6.25 | 1271.7s
+Step  5000/6000 | lr=1.00e-04 | val_loss=1.8143 | val_ppl=6.14 | 1413.3s
+Step  5500/6000 | lr=7.02e-05 | val_loss=1.8009 | val_ppl=6.05 | 1554.8s
+Step  6000/6000 | lr=6.00e-05 | val_loss=1.7926 | val_ppl=6.00 | 1696.4s
+Saved checkpoint -> checkpoints/linear_2_8_fp16.pt
+
+└─$ python eval_and_generate.py --ckpt checkpoints/linear_2_8_fp16.pt --compile
+Total Parameters:  9078400
+W1213 18:19:57.543000 176331 site-packages/torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+
+=== Evaluation: checkpoints/linear_2_8_fp16.pt ===
+Validation Loss: 1.7926 | Validation Perplexity: 6.00
+
+=== Sample Generations ===
+
+[Prompt 1] Once upon a time, there was a little robot who lived in a quiet forest.
+[Output]   Once upon a time, there was a little robot who lived in a quiet forest. Every morning the robot would take a nap and the robot would weigh things in the trees. One day, the robot found a big, red mailbox. He used the mailbox to write through the mailbox. The mailbox was so excited to have a new friend. The robot showed the mailbox to all the animals and huddled around it, looking for the envelope. Soon, the robot heard a noise coming from the mailbox. The robot looked up and saw that one of the letters was a man. The robot was so happy and smiled. "Hello, I'm a robot," it said. "Hello! Would you like to try to see the letter?" The robot nodded and the robot
+
+[Prompt 2] Lily found a shiny blue key under the old oak tree in her garden.
+[Output]   Lily found a shiny blue key under the old oak tree in her garden. She decided to try it out, but just as she was about to start looking at it, she noticed a small, white rabbit hopping around the bars of the tree. She reached out with the eyes, and the rabbit hopped away. Lily felt proud of herself for being brave and discovering the secret. She continued to explore the oak tree, exploring the new places and enjoying the beautiful view.
+
+[Prompt 3] Tom wanted to build a tall tower out of wooden blocks, so he
+[Output]   Tom wanted to build a tall tower out of wooden blocks, so he kept building his tower. His Mom saw him and said, "Simon, that's hard work. You have to use it to build your tower, but it's not a good idea." Tom replied, "But Mom, I want to build something so I can build it with my brother. I want to keep my blocks and my tower." Mom said, "No, these are for me! You can't build a tower, and I'm going to eat them all by yourself. I can give you some blocks for yourself. You can build a tall tower, but then you have to be careful and not break it." Tom was sad. He did not want

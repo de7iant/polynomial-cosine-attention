@@ -1,0 +1,6 @@
+torch>=2.5.0
+ninja>=1.11.0
+setuptools>=69.0.0
+numpy>=1.26.0
+sentencepiece>=0.2.0
+datasets>=2.18.0

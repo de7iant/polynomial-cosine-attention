@@ -1,0 +1,35 @@
+└─$ python train.py --model linear --compile --mode fp16 --max-steps 6000 --n-head 5 --n-kv-head 5 --qk-head-dim 16 --degree 16
+Total Parameters:  9692800
+[linear | fp16] Unique parameters: 9,692,800 (62 tensors)
+W1213 18:24:37.895000 184901 site-packages/torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+Step   500/6000 | lr=5.98e-04 | val_loss=2.6200 | val_ppl=13.74 | 149.7s
+Step  1000/6000 | lr=5.80e-04 | val_loss=2.1907 | val_ppl=8.94 | 285.2s
+Step  1500/6000 | lr=5.43e-04 | val_loss=2.0256 | val_ppl=7.58 | 421.0s
+Step  2000/6000 | lr=4.90e-04 | val_loss=1.9272 | val_ppl=6.87 | 556.6s
+Step  2500/6000 | lr=4.25e-04 | val_loss=1.8662 | val_ppl=6.46 | 692.3s
+Step  3000/6000 | lr=3.52e-04 | val_loss=1.8190 | val_ppl=6.17 | 827.9s
+Step  3500/6000 | lr=2.78e-04 | val_loss=1.7806 | val_ppl=5.93 | 963.5s
+Step  4000/6000 | lr=2.08e-04 | val_loss=1.7496 | val_ppl=5.75 | 1099.1s
+Step  4500/6000 | lr=1.47e-04 | val_loss=1.7262 | val_ppl=5.62 | 1234.7s
+Step  5000/6000 | lr=1.00e-04 | val_loss=1.7078 | val_ppl=5.52 | 1370.3s
+Step  5500/6000 | lr=7.02e-05 | val_loss=1.6956 | val_ppl=5.45 | 1505.9s
+Step  6000/6000 | lr=6.00e-05 | val_loss=1.6884 | val_ppl=5.41 | 1641.5s
+Saved checkpoint -> checkpoints/linear_5_16_fp16.pt
+
+└─$ python eval_and_generate.py --ckpt checkpoints/linear_5_16_fp16.pt --compile
+Total Parameters:  9692800
+W1213 18:53:29.622000 206322 site-packages/torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+
+=== Evaluation: checkpoints/linear_5_16_fp16.pt ===
+Validation Loss: 1.6884 | Validation Perplexity: 5.41
+
+=== Sample Generations ===
+
+[Prompt 1] Once upon a time, there was a little robot who lived in a quiet forest.
+[Output]   Once upon a time, there was a little robot who lived in a quiet forest. The robot was very graceful and liked to play games and explore the world around him. One day, the little robot decided to go for a search. He wandered around the forest, looking for a way to fit through the trees and trees. Suddenly, he heard a noise coming from a nearby tree. He stopped and looked up and saw a small child. The child said, â€œHello, little robot. What are you doing in the forest?â€ The robot said, â€œI am looking for a place to fit in the forest. I can make a big difference in life!â€ The child thought it was a great idea and together they left the forest.
+
+[Prompt 2] Lily found a shiny blue key under the old oak tree in her garden.
+[Output]   Lily found a shiny blue key under the old oak tree in her garden. She ran back to her house, excited to open the door and show her friends the key. But when she opened the door, she noticed a big yellow doll inside. The doll had a long beard and a long dress. Lily was scared. She did not know what to do. She asked her mom to help her find the doll. Her mom said, "Lily, I will tell you the secret. Let's ask the owner if we can help." They went to the owner and asked for the doll. The owner said, "I need to say thank you. But I can't find the key." Lily felt sad. She didn't know what to do. She
+
+[Prompt 3] Tom wanted to build a tall tower out of wooden blocks, so he
+[Output]   Tom wanted to build a tall tower out of wooden blocks, so he started building a tower. He worked very hard, and soon it was all finished. Tom was so happy that his tower was complete and it was even better than before. He smiled and said to his mom, "Thank you for fixing my tower, Mom. I'm glad I could create it even more special."

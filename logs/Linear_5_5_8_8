@@ -1,0 +1,35 @@
+─$ python train.py --model linear --compile --mode fp16 --max-steps 6000
+Total Parameters:  9539200
+[linear | fp16] Unique parameters: 9,539,200 (62 tensors)
+W1213 16:59:13.676000 114742 site-packages/torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+Step   500/6000 | lr=5.98e-04 | val_loss=2.8161 | val_ppl=16.71 | 146.7s
+Step  1000/6000 | lr=5.80e-04 | val_loss=2.3262 | val_ppl=10.24 | 278.3s
+Step  1500/6000 | lr=5.43e-04 | val_loss=2.1295 | val_ppl=8.41 | 410.3s
+Step  2000/6000 | lr=4.90e-04 | val_loss=2.0222 | val_ppl=7.55 | 542.3s
+Step  2500/6000 | lr=4.25e-04 | val_loss=1.9516 | val_ppl=7.04 | 674.3s
+Step  3000/6000 | lr=3.52e-04 | val_loss=1.8963 | val_ppl=6.66 | 806.3s
+Step  3500/6000 | lr=2.78e-04 | val_loss=1.8544 | val_ppl=6.39 | 938.3s
+Step  4000/6000 | lr=2.08e-04 | val_loss=1.8223 | val_ppl=6.19 | 1070.3s
+Step  4500/6000 | lr=1.47e-04 | val_loss=1.7954 | val_ppl=6.02 | 1202.3s
+Step  5000/6000 | lr=1.00e-04 | val_loss=1.7779 | val_ppl=5.92 | 1334.3s
+Step  5500/6000 | lr=7.02e-05 | val_loss=1.7627 | val_ppl=5.83 | 1466.3s
+Step  6000/6000 | lr=6.00e-05 | val_loss=1.7544 | val_ppl=5.78 | 1598.3s
+Saved checkpoint -> checkpoints/linear_fp16.pt
+
+└─$ python eval_and_generate.py --ckpt checkpoints/linear_fp16.pt --compile
+Total Parameters:  9539200
+W1213 17:26:08.231000 133599 site-packages/torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+
+=== Evaluation: checkpoints/linear_fp16.pt ===
+Validation Loss: 1.7544 | Validation Perplexity: 5.78
+
+=== Sample Generations ===
+
+[Prompt 1] Once upon a time, there was a little robot who lived in a quiet forest.
+[Output]   Once upon a time, there was a little robot who lived in a quiet forest. Every morning the robot would rest and rest in the sun. But one day, the robot got a bit sick and couldn't fly. The robot had to stay in the hospital for a long time. The robot was very sad and alone. No one would hear him. The robot wanted to leave the forest and find a new place to rest. As the robot looked up at the sky, he saw something amazing. It was a big, beautiful feather! The robot was so happy and thanked the robot for warning him a new home. The robot watched the feather until it was out of sight and knew it would have a new home.
+
+[Prompt 2] Lily found a shiny blue key under the old oak tree in her garden.
+[Output]   Lily found a shiny blue key under the old oak tree in her garden. She was so happy that she picked it up and carried it home with her. From that day on, Lily would bring the shiny green key to the yellow store to show everyone. She would try to open the door, but she was always happy to have the key.
+
+[Prompt 3] Tom wanted to build a tall tower out of wooden blocks, so he
+[Output]   Tom wanted to build a tall tower out of wooden blocks, so he asked his mom, "Can I make it taller?" His mom smiled and said, "Yes, you can. But first, it's not steady or not." John was so excited to play with his blocks. He started building and build towers. He worked hard and soon he was taller. He was proud of his tower. John was proud of himself. He had built a tall tower.
