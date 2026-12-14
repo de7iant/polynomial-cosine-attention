@@ -1,6 +1,6 @@
 # Polynomial Cosine Attention
 
-**Polynomial Cosine Attention** replaces softmax over scaled dot products with a parameter-free, degree-$p$ polynomial kernel over L2-normalized queries and keys:
+**Polynomial Cosine Attention** replaces softmax over scaled dot products with a parameter-free, degree-p polynomial kernel over L2-normalized queries and keys:
 
 $$w(\hat{q}_t, \hat{k}_s) = \left(1 + \langle \hat{q}_t, \hat{k}_s \rangle\right)^p + \epsilon, \qquad \hat{q}_t, \hat{k}_s \in \mathbb{S}^{d_{qk}-1}$$
 
